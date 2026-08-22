@@ -1,0 +1,1 @@
+function showTime(){let d=new Date();let h=String(d.getHours()).padStart(2,"0"),m=String(d.getMinutes()).padStart(2,"0"),s=String(d.getSeconds()).padStart(2,"0");document.getElementById("clock").innerText=h+":"+m+":"+s}showTime();setInterval(showTime,1000);

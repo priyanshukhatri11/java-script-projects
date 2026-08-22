@@ -1,0 +1,5 @@
+let products=JSON.parse(localStorage.getItem("products"))||[];
+function addProduct(){let t=title.value,p=price.value,i=image.value||"phone.svg",c=category.value;if(!t||!p||!c){alert("Fill title, price and category");return}products.push({title:t,price:p,image:i,category:c});save();document.querySelectorAll("input").forEach(x=>x.value="")}
+function display(){productsBox.innerHTML=products.map((p,i)=>`<div class="card"><img src="${p.image}"><span class="pill">${p.category}</span><h2>${p.title}</h2><h3>₹${p.price}</h3><button onclick="editProduct(${i})">✏️ Edit</button><button onclick="deleteProduct(${i})">🗑️ Delete</button></div>`).join("")}
+function editProduct(i){let t=prompt("Title",products[i].title),p=prompt("Price",products[i].price),c=prompt("Category",products[i].category);if(t&&p&&c){products[i].title=t;products[i].price=p;products[i].category=c;save()}}
+function deleteProduct(i){products.splice(i,1);save()}function save(){localStorage.setItem("products",JSON.stringify(products));display()}let productsBox=document.getElementById("products");display();

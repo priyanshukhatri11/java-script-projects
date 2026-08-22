@@ -1,0 +1,1 @@
+let count=0;function show(){document.getElementById("count").innerText=count}function inc(){count++;show()}function dec(){count--;show()}function resetCount(){count=0;show()}

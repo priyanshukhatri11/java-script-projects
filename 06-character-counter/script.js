@@ -1,0 +1,1 @@
+function countText(){let t=text.value;characters.innerText=t.length;words.innerText=t.trim()?t.trim().split(/\s+/).length:0;spaces.innerText=(t.match(/ /g)||[]).length}
